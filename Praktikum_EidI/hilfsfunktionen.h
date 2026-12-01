@@ -1,4 +1,4 @@
-int intEingabe(int minWert, int maxWert, int maxLaenge,  int sollAnsage) {
+/* int intEingabe(int minWert, int maxWert, int maxLaenge,  int sollAnsage) {
     if(sollAnsage == 1) {
             printf("Bitte gib eine Zahl mit maximal %d Stellen ein, welche zwischen einschließlich %d und %d liegt: ", maxLaenge, minWert, maxWert);
         }
@@ -74,4 +74,20 @@ int intEingabe(int minWert, int maxWert, int maxLaenge,  int sollAnsage) {
         return zahl;
 
     } while (1);    
-}
+} */
+
+#ifndef HILFSFUNKTIONEN_H
+#define HILFSFUNKTIONEN_H
+
+// Prüft den Text in 'eingabe' und wandelt ihn in einen int um.
+// Erlaubt sind nur Ziffern (ein '\n' am Ende wird ignoriert).
+// maxLaenge: maximale Anzahl Stellen (höchstens 9, damit nichts überläuft)
+// Rückgabe: 1 = Umwandlung erfolgreich, 0 = ungültig
+//           (*ergebnis wird nur bei Erfolg verändert)
+int zahlUmwandeln(const char *eingabe, int minWert, int maxWert, int maxLaenge, int *ergebnis);
+
+// Liest eine Zahl mit fgets ein und prüft sie mit zahlUmwandeln.
+// Rückgabe: 1 = erfolgreich, 0 = ungültig, -1 = Eingabeende oder Lesefehler
+int zahlEinlesen(int minWert, int maxWert, int maxLaenge, int *ergebnis);
+
+#endif
