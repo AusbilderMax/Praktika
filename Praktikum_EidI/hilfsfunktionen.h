@@ -1,8 +1,6 @@
 #ifndef HILFSFUNKTIONEN_H
 #define HILFSFUNKTIONEN_H
 
-#include <stddef.h>
-
 typedef enum {
     ZAHL_INT,
     ZAHL_DOUBLE
@@ -15,7 +13,7 @@ typedef union {
 
 // Liest eine Zeile in den Puffer.
 // Rückgabe: 1 = erfolgreich, 0 = keine Eingabe, -1 = Zeile zu lang
-int zeileEinlesen(char *eingabe, size_t groesse);
+int zeileEinlesen(char *eingabe, int groesse);
 
 // Prüft den Text in 'eingabe' und wandelt ihn in einen int um.
 // Erlaubt sind nur Ziffern (ein '\n' am Ende wird ignoriert).

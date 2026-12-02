@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "hilfsfunktionen.h"
 
-int zeileEinlesen(char *eingabe, size_t groesse) {
+int zeileEinlesen(char *eingabe, int groesse) {
     /* Der Puffer braucht Platz fuer mindestens ein Zeichen und das Ende-Zeichen. */
     if (!eingabe || groesse < 2) {
         return 0;
@@ -14,7 +14,7 @@ int zeileEinlesen(char *eingabe, size_t groesse) {
     }
 
     /* Wenn ein Zeilenumbruch da ist, passt die ganze Eingabe in den Puffer. */
-    for (size_t i = 0; eingabe[i] != '\0'; i++) {
+    for (int i = 0; eingabe[i] != '\0'; i++) {
         if (eingabe[i] == '\n') {
             return 1;
         }
@@ -120,8 +120,7 @@ int intUmwandeln(const char *eingabe, int minWert, int maxWert, int maxLaenge, i
     return 1;
 }
 
-int zahlEinlesen(ZahlTyp typ, int minWert, int maxWert, int maxLaenge,
-                 ZahlErgebnis *ergebnis) {
+int zahlEinlesen(ZahlTyp typ, int minWert, int maxWert, int maxLaenge, ZahlErgebnis *ergebnis) {
     /* Ohne Speicherplatz fuer das Ergebnis oder mit einem unbekannten Typ abbrechen. */
     if (!ergebnis || (typ != ZAHL_INT && typ != ZAHL_DOUBLE)) {
         return 0;

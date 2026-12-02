@@ -10,11 +10,11 @@ int leseDouble(const char *aufforderung, double *wert) {
         int status = zahlEinlesen(ZAHL_DOUBLE, 0, 0, 0, &ergebnis);
 
         if (status == 0) {
-            return 0;
+            printf("Ungueltige Eingabe. Bitte erneut eingeben.\n");
+            continue;
         }
         if (status == -1) {
-            printf("Eingabe zu lang. Bitte erneut eingeben.\n");
-            continue;
+            return 0;
         }
 
         *wert = ergebnis.doubleWert;
