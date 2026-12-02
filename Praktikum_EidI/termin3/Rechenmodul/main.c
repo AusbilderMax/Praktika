@@ -1,45 +1,13 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include "rechner.h"
 #include "../../hilfsfunktionen.h"
 
-#define EINGABE_GROESSE 64
-
-/* Liest eine Zeile. 1 = okay, -1 = zu lang, 0 = keine Eingabe. */
-int leseZeile(char *eingabe, size_t groesse) {
-    /* fgets liest die Eingabe in den Puffer. */
-    if (fgets(eingabe, groesse, stdin) == NULL) {
-        return 0;
-    }
-
-    /* Suche das Zeilenende, das Enter einfuegt. */
-    for (int i = 0; eingabe[i] != '\0'; i++) {
-        if (eingabe[i] == '\n') {
-            return 1;
-        }
-    }
-
-    /* Kein Zeilenende: Pruefe, ob noch Zeichen uebrig sind. */
-    int c = getchar();
-    if (c == EOF) {
-        return ferror(stdin) ? 0 : 1;
-    }
-
-    /* Die Zeile war zu lang. Wirf den Rest weg. */
-    while (c != '\n' && c != EOF) {
-        c = getchar();
-    }
-
-    return ferror(stdin) ? 0 : -1;
-}
-
 int leseDouble(const char *aufforderung, double *wert) {
-    char eingabe[EINGABE_GROESSE];
-
     /* Frage so lange, bis eine gueltige Kommazahl eingegeben wird. */
     while (1) {
         printf("%s", aufforderung);
-        int status = leseZeile(eingabe, sizeof(eingabe));
+        ZahlErgebnis ergebnis;
+        int status = zahlEinlesen(ZAHL_DOUBLE, 0, 0, 0, &ergebnis);
 
         if (status == 0) {
             return 0;
@@ -49,38 +17,17 @@ int leseDouble(const char *aufforderung, double *wert) {
             continue;
         }
 
-        char *ende;
-        /* strtod wandelt den Text um; ende zeigt auf den Rest. */
-        double zahl = strtod(eingabe, &ende);
-
-        /* Wenn ende noch am Anfang steht, wurde keine Zahl gefunden. */
-        if (ende == eingabe) {
-            printf("Ungueltige Eingabe. Bitte erneut eingeben.\n");
-            continue;
-        }
-
-        while (*ende == ' ' || *ende == '\t' ||
-               *ende == '\r' || *ende == '\n') {
-            ende++;
-        }
-
-        if (*ende != '\0') {
-            printf("Ungueltige Eingabe. Bitte erneut eingeben.\n");
-            continue;
-        }
-
-        /* Speichere die Zahl in der Variable des Aufrufers. */
-        *wert = zahl;
+        *wert = ergebnis.doubleWert;
         return 1;
     }
 }
 
-int leseGanzzahl(const char *aufforderung, int minWert, int maxWert,
-                        int maxLaenge, int *wert) {
+int leseGanzzahl(const char *aufforderung, int minWert, int maxWert, int maxLaenge, int *wert) {
     /* Frage erneut, wenn die ganze Zahl ungueltig ist. */
     while (1) {
         printf("%s", aufforderung);
-        int status = zahlEinlesen(minWert, maxWert, maxLaenge, wert);
+        ZahlErgebnis ergebnis;
+        int status = zahlEinlesen(ZAHL_INT, minWert, maxWert, maxLaenge,  &ergebnis);
 
         if (status == 0) {
             printf("Ungueltige Eingabe. Bitte erneut eingeben.\n");
@@ -90,6 +37,7 @@ int leseGanzzahl(const char *aufforderung, int minWert, int maxWert,
             return 0;
         }
 
+        *wert = ergebnis.intWert;
         return 1;
     }
 }
@@ -168,8 +116,7 @@ int main(void) {
 
     case 5: {
         int zahlFakultaet;
-        if (!leseGanzzahl("Zahl fuer die Fakultaet (0 bis 12): ",
-                         0, 12, 2, &zahlFakultaet)) {
+        if (!leseGanzzahl("Zahl fuer die Fakultaet (0 bis 12): ", 0, 12, 2, &zahlFakultaet)) {
             return 1;
         }
 

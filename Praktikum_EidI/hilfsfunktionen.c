@@ -1,7 +1,71 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "hilfsfunktionen.h"
 
-int zahlUmwandeln(const char *eingabe, int minWert, int maxWert, int maxLaenge, int *ergebnis) {
+int zeileEinlesen(char *eingabe, size_t groesse) {
+    /* Der Puffer braucht Platz fuer mindestens ein Zeichen und das Ende-Zeichen. */
+    if (!eingabe || groesse < 2) {
+        return 0;
+    }
+
+    /* fgets liest eine Zeile, aber hoechstens groesse - 1 Zeichen. */
+    if (fgets(eingabe, groesse, stdin) == NULL) {
+        return 0;
+    }
+
+    /* Wenn ein Zeilenumbruch da ist, passt die ganze Eingabe in den Puffer. */
+    for (size_t i = 0; eingabe[i] != '\0'; i++) {
+        if (eingabe[i] == '\n') {
+            return 1;
+        }
+    }
+
+    /* Pruefe, ob die Eingabe direkt nach dem Puffer zu Ende ist. */
+    int zeichen = getchar();
+    if (zeichen == EOF || zeichen == '\n') {
+        return 1;
+    }
+
+    /* Die Zeile war zu lang: Reste entfernen, damit sie nicht stoeren. */
+    while (zeichen != '\n' && zeichen != EOF) {
+        zeichen = getchar();
+    }
+
+    return -1;
+}
+
+int doubleUmwandeln(const char *eingabe, double *ergebnis) {
+    /* Ohne Text oder Zielvariable kann die Umwandlung nicht funktionieren. */
+    if (!eingabe || !ergebnis) {
+        return 0;
+    }
+
+    char *ende;
+    /* strtod macht aus dem Text eine Zahl. ende zeigt auf den ersten Rest. */
+    double zahl = strtod(eingabe, &ende);
+
+    /* Wenn ende noch am Anfang steht, wurde gar keine Zahl gefunden. */
+    if (ende == eingabe) {
+        return 0;
+    }
+
+    /* Leerzeichen nach der Zahl sind erlaubt und werden übersprungen. */
+    while (*ende == ' ' || *ende == '\t' ||
+           *ende == '\r' || *ende == '\n') {
+        ende++;
+    }
+
+    /* Andere Zeichen nach der Zahl machen die Eingabe ungültig. */
+    if (*ende != '\0') {
+        return 0;
+    }
+
+    /* Erst jetzt speichern wir die Zahl und melden Erfolg. */
+    *ergebnis = zahl;
+    return 1;
+}
+
+int intUmwandeln(const char *eingabe, int minWert, int maxWert, int maxLaenge, int *ergebnis) {
     /* Macht aus einem Text eine ganze Zahl. */
     /* Erlaubt sind 1 bis 9 Ziffern und ein nichtnegativer Wertebereich. */
     if (!eingabe || !ergebnis || minWert > maxWert ||
@@ -56,43 +120,35 @@ int zahlUmwandeln(const char *eingabe, int minWert, int maxWert, int maxLaenge, 
     return 1;
 }
 
-int zahlEinlesen(int minWert, int maxWert, int maxLaenge, int *ergebnis) {
-    /* Liest Text mit fgets ein und prueft ihn danach als ganze Zahl. */
-    if (!ergebnis || minWert > maxWert || maxWert < 0 ||
-        maxLaenge < 1 || maxLaenge > 9) {
+int zahlEinlesen(ZahlTyp typ, int minWert, int maxWert, int maxLaenge,
+                 ZahlErgebnis *ergebnis) {
+    /* Ohne Speicherplatz fuer das Ergebnis oder mit einem unbekannten Typ abbrechen. */
+    if (!ergebnis || (typ != ZAHL_INT && typ != ZAHL_DOUBLE)) {
         return 0;
     }
 
-    char eingabe[12];
-    /* Wenn fgets nichts lesen kann, ist keine Eingabe da. */
-    if (fgets(eingabe, sizeof(eingabe), stdin) == NULL) {
+    /* Bereich und Stellenzahl gelten nur, wenn eine ganze Zahl gelesen wird. */
+    if (typ == ZAHL_INT &&
+        (minWert > maxWert || maxWert < 0 ||
+         maxLaenge < 1 || maxLaenge > 9)) {
+        return 0;
+    }
+
+    char eingabe[64];
+    /* Erst den Text einlesen, danach entscheiden, wie er umgewandelt wird. */
+    int status = zeileEinlesen(eingabe, sizeof(eingabe));
+    if (status == 0) {
         return -1;
     }
-
-    /* Pruefe, ob Enter mitgelesen wurde. */
-    int hatNewline = 0;
-    for (int i = 0; eingabe[i] != '\0'; i++) {
-        if (eingabe[i] == '\n') {
-            hatNewline = 1;
-            break;
-        }
+    if (status == -1) {
+        return 0;
     }
 
-    if (!hatNewline) {
-        /* Ein Zeichen mehr bedeutet: Die Zeile war zu lang. */
-        int c = getchar();
-        if (c != EOF) {
-            /* Wirf den Rest weg, damit er die naechste Eingabe nicht stoert. */
-            while (c != '\n' && c != EOF) {
-                c = getchar();
-            }
-            return 0;
-        }
-        if (ferror(stdin)) {
-            return -1;
-        }
+    /* Speichere das Ergebnis im passenden Teil der union. */
+    if (typ == ZAHL_INT) {
+        return intUmwandeln(eingabe, minWert, maxWert, maxLaenge,
+                            &ergebnis->intWert);
     }
 
-    /* Nutze die andere Funktion fuer die eigentliche Umwandlung. */
-    return zahlUmwandeln(eingabe, minWert, maxWert, maxLaenge, ergebnis);
+    return doubleUmwandeln(eingabe, &ergebnis->doubleWert);
 }
