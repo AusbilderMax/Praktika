@@ -145,8 +145,7 @@ int zahlEinlesen(ZahlTyp typ, int minWert, int maxWert, int maxLaenge, ZahlErgeb
 
     /* Speichere das Ergebnis im passenden Teil der union. */
     if (typ == ZAHL_INT) {
-        return intUmwandeln(eingabe, minWert, maxWert, maxLaenge,
-                            &ergebnis->intWert);
+        return intUmwandeln(eingabe, minWert, maxWert, maxLaenge, &ergebnis->intWert);
     }
 
     return doubleUmwandeln(eingabe, &ergebnis->doubleWert);

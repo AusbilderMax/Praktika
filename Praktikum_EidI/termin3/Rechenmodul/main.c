@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "rechner.h"
 #include "../../hilfsfunktionen.h"
+#include <time.h>
 
 int leseDouble(const char *aufforderung, double *wert) {
     /* Frage so lange, bis eine gueltige Kommazahl eingegeben wird. */
@@ -53,10 +54,14 @@ int main(void) {
            "2: Subtraktion\n"
            "3: Multiplikation\n"
            "4: Division\n"
-           "5: Fakultaet\n");
+           "5: Fakultaet\n"
+            "6: FakultaetRek\n"
+            "7: Fibonacci\n"
+            "8: FibonacciRek\n"
+            "9: FibonacciVergleich\n");
 
     /* Lies eine Auswahl zwischen 1 und 5. */
-    if (!leseGanzzahl("Gewuenschte Operation: ", 1, 5, 1, &auswahl)) {
+    if (!leseGanzzahl("Gewuenschte Operation: ", 1, 9, 1, &auswahl)) {
         return 1;
     }
 
@@ -118,12 +123,64 @@ int main(void) {
         int zahlFakultaet;
         if (!leseGanzzahl("Zahl fuer die Fakultaet (0 bis 12): ", 0, 12, 2, &zahlFakultaet)) {
             return 1;
-        }
+        } // Überlauf ab Fakultät 13
 
         printf("Ihr Ergebnis: %d! = %d\n",
                zahlFakultaet, fakultaet(zahlFakultaet));
         break;
     }
+
+    case 6: {
+        int zahlFakultaetRek;
+        if (!leseGanzzahl("Zahl fuer die Fakultaet (rekursiv) (0 bis 12): ", 0, 12, 2, &zahlFakultaetRek)) {
+            return 1;
+        }
+
+        printf("Ihr Ergebnis: %d! = %d\n",
+               zahlFakultaetRek, fakultaet_rekursiv(zahlFakultaetRek));
+        break;
+    }
+
+    case 7: {
+        int zahlFib;
+        if (!leseGanzzahl("Zahl fuer die Fibonacci Folge (0 bis 40): ", 0, 40, 2, &zahlFib)) {
+            return 1;
+        }
+
+        clock_t start = clock();
+        printf("Ihr Ergebnis: F(%d)= %d\n",
+               zahlFib, fibonacci_iterativ(zahlFib));
+
+                clock_t ende = clock();
+                double vergangene_zeit = (double)(ende - start) / CLOCKS_PER_SEC;
+                printf("\nLaufzeit: %.4f Sekunden\n", vergangene_zeit);
+        break;
+    }
+
+    case 8: {
+        int zahlFibRek;
+        if (!leseGanzzahl("Zahl fuer die Fibonacci Folge (rekursiv) (0 bis 40): ", 0, 40, 2, &zahlFibRek)) {
+            return 1;
+        }
+
+        clock_t start = clock();
+        printf("Ihr Ergebnis: F(%d)= %d\n",
+               zahlFibRek, fibonacci_rekursiv(zahlFibRek));
+                
+                clock_t ende = clock();
+                double vergangene_zeit = (double)(ende - start) / CLOCKS_PER_SEC;
+                printf("\nLaufzeit: %.4f Sekunden\n", vergangene_zeit);
+        break;
+    }
+
+    case 9: {
+        for (int i = 1; i < 16; i++)
+        {
+            printf ("%d %d\n", fibonacci_iterativ(i), fibonacci_rekursiv(i));
+        }
+        break;
+    }
+
     }
 
     return 0;
