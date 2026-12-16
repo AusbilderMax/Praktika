@@ -20,15 +20,15 @@ int zeileEinlesen(char *eingabe, int groesse);
 // maxLaenge: maximale Anzahl Stellen (höchstens 9, damit nichts überläuft)
 // Rückgabe: 1 = Umwandlung erfolgreich, 0 = ungültig
 //           (*ergebnis wird nur bei Erfolg verändert)
-int intUmwandeln(const char *eingabe, int minWert, int maxWert, int maxLaenge, int *ergebnis);
+int intUmwandeln(char *eingabe, int minWert, int maxWert, int maxLaenge, int *ergebnis);
 
 // Wandelt einen Text in eine double-Zahl um.
 // Rückgabe: 1 = Umwandlung erfolgreich, 0 = ungültige Eingabe
-int doubleUmwandeln(const char *eingabe, double *ergebnis);
+int doubleUmwandeln(char *eingabe, double *ergebnis, double minWert, double maxWert);
 
 // Liest je nach typ einen int oder double ein.
 // Bei ZAHL_INT werden minWert, maxWert und maxLaenge verwendet.
 // Rückgabe: 1 = erfolgreich, 0 = ungültig, -1 = Eingabeende oder Lesefehler
-int zahlEinlesen(ZahlTyp typ, int minWert, int maxWert, int maxLaenge, ZahlErgebnis *ergebnis);
+int zahlEinlesen(ZahlTyp typ, double minWert, double maxWert, int maxLaenge, ZahlErgebnis *ergebnis);
 
 #endif

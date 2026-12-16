@@ -1,0 +1,54 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net
+Start Time: Thu Dec 10 09:35:46 2026
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net(6): Sub-circuit pin names do not match number of nodes. Expected 4 pin names, found 2.
+X§U1 N004 N003 VCC 0 74HCT04 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)Y
+                                                        ^^^^^^^^^^^
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net(7): Sub-circuit pin names do not match number of nodes. Expected 6 pin names, found 4.
+X§U2 N001 N002 N003 N008 VCC 0 74HCT11 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)B)C)Y
+                                                                  ^^^^^^^^^^^^^^^
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net(8): Sub-circuit pin names do not match number of nodes. Expected 6 pin names, found 4.
+X§U3 N003 N012 N011 N005 VCC 0 74HCT11 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)B)C)Y
+                                                                  ^^^^^^^^^^^^^^^
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net(16): Sub-circuit pin names do not match number of nodes. Expected 5 pin names, found 3.
+X§U1 s q /q VCC 0 74HCT02 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)B)Y
+                                                     ^^^^^^^^^^^^^
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net(17): Sub-circuit pin names do not match number of nodes. Expected 5 pin names, found 3.
+X§U2 r /q q VCC 0 74HCT02 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)B)Y
+                                                     ^^^^^^^^^^^^^
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net(16): Sub-circuit pin names do not match number of nodes. Expected 5 pin names, found 3.
+X§U1 s q /q VCC 0 74HCT02 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)B)Y
+                                                     ^^^^^^^^^^^^^
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net(17): Sub-circuit pin names do not match number of nodes. Expected 5 pin names, found 3.
+X§U2 r /q q VCC 0 74HCT02 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)B)Y
+                                                     ^^^^^^^^^^^^^
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net(11): Sub-circuit pin names do not match number of nodes. Expected 5 pin names, found 3.
+X§U4 N004 N006 N007 VCC 0 74HCT08 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)B)Y
+                                                             ^^^^^^^^^^^^^
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net(12): Sub-circuit pin names do not match number of nodes. Expected 5 pin names, found 3.
+X§U5 N009 N004 N010 VCC 0 74HCT08 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)B)Y
+                                                             ^^^^^^^^^^^^^
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Starting source stepping with srcstepmethod=1
+Source stepping failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Starting Gmin stepping level 2
+Gmin stepping level 2 failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=1, level 2
+Starting source stepping with srcstepmethod=0, level 2
+Source stepping level 2 failed to find operating point. Use ".options srcsteps=0" to skip all source stepping.
+Pseudo Transient succeeded in finding the operating point at 246.365 ms
+Total elapsed time: 20.198 seconds.
+Total iterations: 84534
+
+Files loaded:
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\jk flip flop.net
+C:\Users\Service\AppData\Local\LTspice\lib\sub\74hct.lib
+

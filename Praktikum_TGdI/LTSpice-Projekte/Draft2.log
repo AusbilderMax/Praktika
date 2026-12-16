@@ -1,0 +1,22 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\Draft2.net
+Start Time: Thu Dec 10 11:23:16 2026
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\Draft2.net(8): Sub-circuit pin names do not match number of nodes. Expected 5 pin names, found 3.
+X§U1 s q /q VCC 0 74HCT02 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)B)Y
+                                                     ^^^^^^^^^^^^^
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\Draft2.net(9): Sub-circuit pin names do not match number of nodes. Expected 5 pin names, found 3.
+X§U2 r /q q VCC 0 74HCT02 VCC=5 SPEED=1.0 TRIPDT=1e-9 ;§pnba A)B)Y
+                                                     ^^^^^^^^^^^^^
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.472 seconds.
+Total iterations: 4762
+
+Files loaded:
+C:\Users\Service\Documents\GitHub\Praktika\Praktikum_TGdI\LTSpice-Projekte\Draft2.net
+C:\Users\Service\AppData\Local\LTspice\lib\sub\74hct.lib
+

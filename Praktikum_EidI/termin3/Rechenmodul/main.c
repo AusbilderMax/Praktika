@@ -4,11 +4,11 @@
 #include <time.h>
 
 int leseDouble(const char *aufforderung, double *wert) {
-    /* Frage so lange, bis eine gueltige Kommazahl eingegeben wird. */
+    // Frage so lange, bis eine gueltige Kommazahl eingegeben wird.
     while (1) {
         printf("%s", aufforderung);
         ZahlErgebnis ergebnis;
-        int status = zahlEinlesen(ZAHL_DOUBLE, 0, 0, 0, &ergebnis);
+        int status = zahlEinlesen(ZAHL_DOUBLE, -1000000, 1000000, 0, &ergebnis);
 
         if (status == 0) {
             printf("Ungueltige Eingabe. Bitte erneut eingeben.\n");
@@ -24,7 +24,7 @@ int leseDouble(const char *aufforderung, double *wert) {
 }
 
 int leseGanzzahl(const char *aufforderung, int minWert, int maxWert, int maxLaenge, int *wert) {
-    /* Frage erneut, wenn die ganze Zahl ungueltig ist. */
+    // Frage erneut, wenn die ganze Zahl ungueltig ist.
     while (1) {
         printf("%s", aufforderung);
         ZahlErgebnis ergebnis;
@@ -60,12 +60,12 @@ int main(void) {
             "8: FibonacciRek\n"
             "9: FibonacciVergleich\n");
 
-    /* Lies eine Auswahl zwischen 1 und 5. */
+    // Lies eine Auswahl zwischen 1 und 5.
     if (!leseGanzzahl("Gewuenschte Operation: ", 1, 9, 1, &auswahl)) {
         return 1;
     }
 
-    /* Fuehre die ausgewaehlte Rechnung aus. */
+    // Fuehre die ausgewaehlte Rechnung aus.
     switch (auswahl) {
     case 1:
         if (!leseDouble("Erste Zahl: ", &zahl1) ||
