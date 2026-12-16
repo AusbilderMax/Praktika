@@ -6,10 +6,17 @@ int main(void) {
     char eingabeText[101];
     ZahlErgebnis eingabeZahl;
     eingabeZahl.intWert = 0;
+    int fehler = 0;
 
     printf("Bitte gib den Text ein, den du verschluesseln moechtest: ");
 
-    zeileEinlesen(eingabeText, 100);
+    while ((fehler = zeileEinlesen(eingabeText, 101)) != 1) {
+        if (fehler == -1) {
+            printf("Der Text war zu lang (max. 100 Zeichen). Bitte erneut eingeben: ");
+        } else {
+            printf("Lesefehler. Bitte erneut eingeben: ");
+        }
+    }
 
     printf("Bitte ein, wie weit die Buchstaben verschoben werden sollen: ");
 
